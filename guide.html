@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>同工使用指南｜新團契舞台排練台</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1e2430;
+      --muted: #5a6578;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+      --tip-bg: #eff6ff;
+      --tip-border: #bfdbfe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --border: #334155;
+        --tip-bg: #172554;
+        --tip-border: #1e40af;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .nav a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    h1 { margin: 0 0 8px; font-size: 23px; }
+    h2 { margin: 24px 0 10px; font-size: 18px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p, li { font-size: 15px; }
+    .muted { color: var(--muted); }
+    code {
+      background: rgba(148, 163, 184, 0.18);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+    .tip {
+      margin: 16px 0;
+      padding: 14px 16px;
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    .cta {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 18px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./index.html">← 返回排練台首頁</a>
+      <a href="./template.html">📋 查看劇本空白模板</a>
+    </nav>
+    <main class="card">
+      <h1>📖 同工使用指南</h1>
+      <p class="muted">專為團契編劇與服事同工設計：全程只需在 Google Docs 打字，不用碰任何程式或後台。</p>
+
+      <h2>一、怎麼開始寫劇本？</h2>
+      <ol>
+        <li>點開首頁的 <strong>「開啟主劇本 Google Doc」</strong> 按鈕（需有該文件的 Google 編輯權限）。</li>
+        <li>依照文件內的模板格式填寫：
+          <ul>
+            <li><strong>基本資訊</strong>：劇名、副標題／金句、預估時長。</li>
+            <li><strong>舞台與話筒限制</strong>：例如無線話筒有幾支、左右兩側後台是否相通（系統會自動檢查走位與換麥不打架）。</li>
+            <li><strong>人物與話筒分配</strong>：列出每位角色與建議聲線（男聲／女聲／長輩／兒童等）。</li>
+            <li><strong>各場內容</strong>：寫明每場的<code>【背景】</code>畫面描述、<code>【音樂】</code>風格，以及每位角色的台詞與括號動作提示。</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="tip">
+        💡 <strong>小技巧（還沒寫完怕先被發佈嗎？）</strong><br />
+        只要在 Google Doc 最上方加上 <code>[草稿未完成]</code>，就能安心慢慢編修；等準備好要產出排練檔時再把該標籤拿掉即可。
+      </div>
+
+      <h2>二、寫好或改完台詞後，如何更新排練台？</h2>
+      <p>任選以下一種方式通知系統即可：</p>
+      <ul>
+        <li><strong>方法 A（最推薦）</strong>：在 Google Doc 任一處新增一則批註，寫上 <code>#更新</code>（例如：<code>#更新 第二場台詞已修訂</code>）。</li>
+        <li><strong>方法 B</strong>：在 Google Doc 最上方加入 <code>[立即更新]</code> 文字。</li>
+        <li><strong>方法 C</strong>：直接在群組或對話中通知負責產出的同工「已填好劇本，請開始製作」。</li>
+      </ul>
+      <p>系統會<strong>只針對有修改的台詞</strong>重新生成 AI 配音（未改動的台詞與日後匯入的真人錄音都會完整保留）。</p>
+
+      <h2>三、系統會自動幫您產出什麼？</h2>
+      <ul>
+        <li><strong>線上互動排練台</strong>：手機／平板／電腦打開本網址就能用，支援三段式盲背台詞（隱藏自己台詞／全隱藏純聽音脫稿）與對戲自動暫停。</li>
+        <li><strong>全角色 AI 語音配音</strong>：每句台詞獨立配音，日後也可由真人演員錄音覆蓋。</li>
+        <li><strong>2D 卡通走位與話筒交接預覽影片</strong>（<code>.mp4</code>）：清楚顯示演員從哪一側上下場、何時傳接哪一支顏色話筒。</li>
+        <li><strong>手機大字版 A5 PDF 劇本 ＆ Word（<code>.docx</code>）</strong>：方便長輩或演員在手機上閱讀，含音控／話筒交接表。</li>
+        <li><strong>16:9 舞台簡報（<code>.pptx</code>）</strong>：現場大螢幕投影用，含背景圖與可選字幕模式。</li>
+      </ul>
+
+      <h2>四、這個網址可以放心分享給所有人嗎？</h2>
+      <p><strong>可以！</strong>這個 <code>github.io</code> 網址只包含排練網頁與對外分享用的教材，<strong>不會</strong>讓沒有權限的人編輯您的 Google Doc。只有您在 Google Docs 裡授權的同工，點開主文檔按鈕後才能編輯劇本。</p>
+
+      <a class="cta" href="https://docs.google.com/document/d/1gL48zwcRMpiwnn4CgjZJkuJ8AtxOSYbZg58dGiPR3xU/edit" target="_blank" rel="noopener">📝 立即前往主劇本 Google Doc</a>
+    </main>
+  </div>
+</body>
+</html>

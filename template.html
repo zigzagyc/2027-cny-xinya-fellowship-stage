@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>劇本空白模板｜新團契舞台排練台</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1e2430;
+      --muted: #5a6578;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --border: #334155;
+        --code-bg: #0f172a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .back {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    .desc { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    pre {
+      margin: 0;
+      padding: 16px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="back" href="./index.html">← 返回排練台首頁</a>
+      <a class="back" href="./guide.html">📖 查看同工使用指南</a>
+    </nav>
+    <main class="card">
+      <h1>📋 劇本空白模板</h1>
+      <p class="desc">主 Google Doc 內已預載這份模板；如果不小心改亂了格式，可點下方「一鍵複製模板內容」重新貼上。</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="copyBtn" type="button">📋 一鍵複製模板全文</button>
+        <a class="btn" href="https://docs.google.com/document/d/1gL48zwcRMpiwnn4CgjZJkuJ8AtxOSYbZg58dGiPR3xU/edit" target="_blank" rel="noopener">📝 開啟主 Google Doc</a>
+        <a class="btn" href="./劇本模板.md" download="劇本模板.md">⬇️ 下載 .md 檔</a>
+      </div>
+      <pre id="tplText"># 《劇名填寫處》舞台劇本空白模板
+
+&gt; 💡 **使用說明**：請直接在下方填寫您的劇本、角色與台詞。修改完成後，留一則批註 `#更新`（或在文件內寫 `[立即更新]`），即可自動同步產出排練網頁、AI 語音、2D 走位影片、手機大字版 PDF 與 16:9 舞台簡報！
+
+## 基本資訊
+- **劇名**：《請填寫劇名》
+- **副標題／金句**：（選填，例如：公義與慈悲同行）
+- **預估時長**：約 ___ 分鐘
+- **適用場合**：教會團契／主日／節慶短劇
+
+## 舞台與話筒限制（請依場地調整）
+- **舞台道具**：（例如：極簡無桌椅／中央固定 1 把椅子）
+- **無線話筒數量**：___ 支（例如：4 支，①金 ②紅 ③藍 ④青）
+- **後台動線**：□ 有後台通道可跨翼 ／ □ 無後台通道（需同側進出）
+
+## 人物與話筒分配
+0. **旁白（選填，畫外音）**：控台／後台播放，不佔舞台話筒。
+1. **角色 A（性別／聲線）**：角色簡介（`①金麥`，左／右翼進出）。
+2. **角色 B（性別／聲線）**：角色簡介（`②紅麥`，左／右翼進出）。
+3. **角色 C（性別／聲線）**：角色簡介（`③藍麥`，左／右翼進出）。
+4. **全體／群眾（選填，齊聲）**：謝幕或群眾呼應。
+
+---
+
+## 第一場：《請填寫第一場標題》（地點／時間）
+
+&gt; 【背景】請描述第一場舞台背景畫面（例：溫馨客廳／莊嚴禮堂）
+&gt; 【音樂】請描述配樂風格（例：輕快木吉他／莊嚴弦樂）
+
+**旁白**（畫外音，選填）：（在此填寫開場前情提要……）
+
+**角色 A**（動作或神情提示）：（在此填寫第一句台詞……）
+
+**角色 B**（動作或神情提示）：（在此填寫回應台詞……）
+
+---
+
+## 第二場：《請填寫第二場標題》（地點／時間）
+
+&gt; 【背景】請描述第二場舞台背景畫面
+&gt; 【音樂】請描述配樂風格
+
+&gt; 【投影金句卡／經文卡】（選填）
+&gt; 「在此填寫要投放在大螢幕上的經文或核心金句」
+
+**角色 C**（動作或神情提示）：（在此填寫台詞……）
+
+**全體演員**（齊聲謝幕）：（在此填寫謝幕祝福語！感謝各位欣賞《請填寫劇名》！）</pre>
+    </main>
+  </div>
+  <script>
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = document.getElementById("tplText").textContent;
+      const btn = document.getElementById("copyBtn");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "✅ 已複製模板內容！";
+        setTimeout(() => { btn.textContent = "📋 一鍵複製模板全文"; }, 2200);
+      } catch (e) {
+        btn.textContent = "請手動選取下方文字複製";
+      }
+    });
+  </script>
+</body>
+</html>
