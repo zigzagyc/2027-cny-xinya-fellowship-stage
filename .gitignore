@@ -1,0 +1,4 @@
+~$*
+.stage_build_tmp/
+.gdrive_sync/
+.DS_Store

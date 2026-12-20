@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新團契舞台排練台｜劇本籌備中</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1e2430;
+      --muted: #5a6578;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --badge-bg: #eff6ff;
+      --badge-text: #1e40af;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --border: #334155;
+        --badge-bg: #1e3a8a;
+        --badge-text: #bfdbfe;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    p.desc {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 18px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:active { transform: scale(0.99); }
+    .steps {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .steps h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .steps ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .steps li + li { margin-top: 8px; }
+    .note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">🎭 劇本籌備中・單一入口</span>
+    <h1>新團契舞台排練台</h1>
+    <p class="desc">本網址將作為團契舞台劇的線上排練與資料下載中心。目前正在等候劇本定稿，同工可先從下方按鈕進入主文檔撰寫劇本。</p>
+
+    <a class="btn-primary" href="https://docs.google.com/document/d/1gL48zwcRMpiwnn4CgjZJkuJ8AtxOSYbZg58dGiPR3xU/edit" target="_blank" rel="noopener">
+      <span>📝</span>
+      <span>開啟主劇本 Google Doc</span>
+    </a>
+
+    <section class="steps">
+      <h2>同工使用步驟</h2>
+      <ol>
+        <li>點擊上方按鈕進入 <strong>Google Doc</strong>，填寫劇名、角色與各場台詞。</li>
+        <li>編寫完成後，於文件內留下批註 <code>#更新</code> 或通知負責同工。</li>
+        <li>同步完成後，<strong>重新整理本網址</strong>即可使用全套 AI 配音、2D 走位預覽影片、手機大字版 PDF 與 16:9 舞台簡報。</li>
+      </ol>
+    </section>
+
+    <div class="note">
+      🔒 <strong>權限說明</strong>：本頁面僅提供連結入口，主文檔的瀏覽與編輯權限仍由 Google Drive 原生控管，僅限授權同工編輯。
+    </div>
+  </main>
+</body>
+</html>
