@@ -593,9 +593,10 @@
         <p id="heroSub">支援「個人分角色 AI／真人錄音對戲排練（含盲背模式）」＋「正式演出全屏投影（聲優開關＋遙控器控制）」</p>
       </div>
       <div class="quick-btns">
+        <button class="chip-btn" id="btnStageLangSetup" onclick="toggleStageLang()">🌐 繁體</button>
         <button class="chip-btn refresh-btn" onclick="forceReloadLatest()">🔄 刷新最新版</button>
         <button class="chip-btn" onclick="resetDefaults()">↺ 恢復預設</button>
-        <span class="ver-badge" id="verBadge">版本 12/23 16:01</span>
+        <span class="ver-badge" id="verBadge">版本 12/23 22:38</span>
       </div>
     </div>
 
@@ -728,6 +729,7 @@
       <button class="hud-btn" onclick="replayCurrent()" title="重播 (R)">🔁 重播</button>
       <button class="hud-btn" id="btnPipMode" onclick="event.stopPropagation(); cycleDisplayMode()" title="切換畫面模式 (P)" style="display:none;">🖼️ 投影片</button>
       <button class="hud-btn" id="btnAutoSlide" onclick="event.stopPropagation(); toggleAutoSlide()" title="切換幕間自動過渡 (A)">⏭ 幕間自動：關</button>
+      <button class="hud-btn" id="btnStageLangHud" onclick="event.stopPropagation(); toggleStageLang()" title="切換繁體／簡體中文">繁體</button>
       <button class="hud-btn" id="btnMuteAudio" onclick="event.stopPropagation(); toggleLocalMute()" title="開關本機音量 (M)">🔊 聲音：開</button>
       <button class="hud-btn" id="btnPrompterRoom" onclick="event.stopPropagation(); openPrompterRoomModal()" title="開啟演員手機即時提詞房間">📡 演員同步房</button>
       <button class="hud-btn" id="btnLiveSub" onclick="event.stopPropagation(); toggleLiveSubtitles()" title="開關正式演出大屏幕字幕 (S)" style="display:none;">📺 字幕：關</button>
@@ -787,7 +789,7 @@
  * INJECTED PLAY MANIFEST
  * ===================================================================== */
 const MANIFEST = {"title": "新雅團契・舞台劇（空白模板試用版）", "subtitle": "請在 Google Doc 填寫劇本並批註 #更新，即可自動替換為正式劇目", "event_badge": "新雅團契・劇本籌備中", "language": "zh-Hant", "theme": {"primary": "#1e3a8a", "accent": "#f59e0b", "bg_deep": "#0f172a"}, "downloads": [{"icon": "📝", "title": "開啟主劇本 Google Doc（同工編輯入口）", "sub": "填寫劇名、角色與台詞後留批註 #更新 即可同步", "href": "https://docs.google.com/document/d/1gL48zwcRMpiwnn4CgjZJkuJ8AtxOSYbZg58dGiPR3xU/edit"}], "roles": [{"id": "narrator", "name": "旁白（畫外音）", "category": "vo", "icon": "🎙", "tagline": "控台／後台播放，交代開場背景（不佔舞台話筒）", "color": "#7c3aed", "voice": {"edge": "zh-TW-YunJheNeural", "rate": "-2%", "pitch": "-2Hz", "say_fallback": "Tingting", "fx": "none"}}, {"id": "role_a", "name": "角色 A（待定）", "category": "stage", "tagline": "①金麥・請於 Google Doc 替換為真實角色名", "color": "#d97706", "voice": {"edge": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+0Hz", "say_fallback": "Tingting", "fx": "none"}, "avatar": "assets/avatar_role_a.png"}, {"id": "role_b", "name": "角色 B（待定）", "category": "stage", "tagline": "②紅麥・請於 Google Doc 替換為真實角色名", "color": "#dc2626", "voice": {"edge": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz", "say_fallback": "Tingting", "fx": "none"}, "avatar": "assets/avatar_role_b.png"}, {"id": "role_c", "name": "角色 C（待定）", "category": "stage", "tagline": "③藍麥・請於 Google Doc 替換為真實角色名", "color": "#2563eb", "voice": {"edge": "zh-CN-YunyangNeural", "rate": "+0%", "pitch": "+0Hz", "say_fallback": "Tingting", "fx": "none"}, "avatar": "assets/avatar_role_c.png"}, {"id": "crowd", "name": "全體演員（齊聲謝幕）", "category": "chorus", "icon": "👥", "tagline": "謝幕祝福語與群眾呼應", "color": "#16a34a", "voice": {"edge": "zh-CN-YunxiNeural", "rate": "+2%", "pitch": "+0Hz", "say_fallback": "Tingting", "fx": "none"}}], "scenes": {"cover": {"layout": "cover", "badge": "新雅團契・舞台排練系統已就緒", "title": "《劇名填寫處》", "subtitle": "Google Docs 一鍵同步 × AI 配音 × 2D 走位 × 手機大字腳本"}, "cast": {"layout": "cast", "act_pill": "演 員 陣 容", "title": "登場人物與話筒分配（模板占位）", "time_pill": "待劇本定稿"}, "scene1": {"layout": "backdrop", "act_pill": "第 一 場", "title": "第一場：《請填寫第一場標題》", "time_pill": "地點／時間待填", "pill_color": "#1e3a8a", "footer_bar": "此為空白模板試用版，劇本定稿後將自動更新為正式場次與背景圖"}, "scene2": {"layout": "backdrop", "act_pill": "第 二 場", "title": "第二場：《請填寫第二場標題》", "time_pill": "地點／時間待填", "pill_color": "#7c3aed"}, "quote_card": {"layout": "card", "badge": "投影金句卡／經文卡（選填）", "cards": [{"body": "「在此填寫要投放在大螢幕上的經文或核心金句」", "ref": "—— 經文出處／作者", "style": "gold"}], "takeaway": "演出主旨金句"}, "finale": {"layout": "finale", "badge": "經典謝幕", "title": "感謝各位欣賞！", "box_lines": ["新雅團契舞台排練系統已就緒", "請至主 Google Doc 填寫正式劇本"]}}, "timeline": [{"id": "S01", "act": "cover", "act_label": "開場片頭", "kind": "slide", "scene": "cover", "role": "sfx", "dir": "開演前停留畫面", "text": "《劇名填寫處》"}, {"id": "S02", "act": "cast", "act_label": "登場人物", "kind": "slide", "scene": "cast", "role": "sfx", "dir": "角色與話筒分配總覽", "text": "登場人物與話筒分配"}, {"id": "S03", "act": "scene1", "act_label": "第一場", "kind": "slide", "scene": "scene1", "role": "sfx", "dir": "第一場開場", "text": "第一場：《請填寫第一場標題》"}, {"id": "V01", "act": "scene1", "act_label": "第一場", "kind": "vo", "scene": "scene1", "role": "narrator", "dir": "畫外音（選填）", "text": "（在此填寫開場前情提要……）"}, {"id": "L01", "act": "scene1", "act_label": "第一場", "kind": "line", "scene": "scene1", "role": "role_a", "dir": "動作或神情提示", "text": "（在此填寫角色 A 第一句台詞……）"}, {"id": "L02", "act": "scene1", "act_label": "第一場", "kind": "line", "scene": "scene1", "role": "role_b", "dir": "動作或神情提示", "text": "（在此填寫角色 B 回應台詞……）"}, {"id": "S04", "act": "scene2", "act_label": "第二場", "kind": "slide", "scene": "scene2", "role": "sfx", "dir": "第二場開場", "text": "第二場：《請填寫第二場標題》"}, {"id": "S05", "act": "scene2", "act_label": "第二場", "kind": "slide", "scene": "quote_card", "role": "sfx", "dir": "投影經文／金句卡", "text": "（投影經文或核心金句）"}, {"id": "L03", "act": "scene2", "act_label": "第二場", "kind": "line", "scene": "scene2", "role": "role_c", "dir": "動作或神情提示", "text": "（在此填寫角色 C 台詞……）"}, {"id": "S06", "act": "finale", "act_label": "全體謝幕", "kind": "slide", "scene": "finale", "role": "sfx", "dir": "全體謝幕", "text": "全體謝幕"}, {"id": "L04", "act": "finale", "act_label": "全體謝幕", "kind": "chorus", "scene": "finale", "role": "crowd", "dir": "全體演員齊聲謝幕", "text": "（在此填寫謝幕祝福語！感謝各位欣賞！）"}]};
-const ASSET_VER = "1223-160116";
+const ASSET_VER = "1223-223835";
 
 function bustUrl(u) {
   if (!u || typeof u !== "string") return u;
@@ -1553,11 +1555,12 @@ function startShow(wantFullscreen) {
     document.documentElement.requestFullscreen().catch(() => {});
   }
   renderStep(curIdx);
-  if (window.initLockedHostRoom) window.initLockedHostRoom(false);
+  if (state.mode === "live" && window.initLockedHostRoom) window.initLockedHostRoom(false);
 }
 
 function exitToSetup() {
   stopAllMedia(); stopBgm();
+  if (window.releasePrompterPeers) window.releasePrompterPeers();
   const ob = document.getElementById("observerBanner");
   if (ob) ob.style.display = "none";
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
@@ -1602,6 +1605,7 @@ function renderStep(idx) {
   showLiveCueToast(step);
   if (window.broadcastPeerStep) window.broadcastPeerStep(step);
   notifyLocalPrompterHost(step);
+  if (window.applyStageLang) requestAnimationFrame(window.applyStageLang);
   requestAnimationFrame(syncStageSafeZones);
 
   if (step.kind === "typing_anim") {
@@ -2100,6 +2104,7 @@ renderSetupUI();
 <div id="observerBanner" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:220;padding:8px 18px;border-radius:999px;background:rgba(30,58,138,0.94);border:1.5px solid #93c5fd;color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,0.5);">
   👀 全觀察者模式（僅同步觀看進度）
   <button type="button" id="btnObsMute" onclick="toggleLocalMute()" style="margin-left:8px;padding:3px 10px;border-radius:999px;border:1px solid #bfdbfe;background:rgba(0,0,0,0.35);color:#fff;font-weight:700;cursor:pointer;">🔇 靜音</button>
+  <button type="button" id="btnForceTakeover" onclick="requestHostTakeover()" style="margin-left:6px;padding:3px 10px;border-radius:999px;border:1px solid #fde047;background:rgba(180,83,9,0.75);color:#fff;font-weight:700;cursor:pointer;">🔑 接管主控</button>
   <button type="button" onclick="exitToSetup()" style="margin-left:6px;padding:3px 10px;border-radius:999px;border:1px solid #bfdbfe;background:rgba(0,0,0,0.35);color:#fff;font-weight:700;cursor:pointer;">⚙ 返回</button>
 </div>
 <div id="prompterRoomModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.72);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)this.style.display='none'">
@@ -2114,10 +2119,67 @@ renderSetupUI();
   </div>
 </div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
+<script>
+(() => {
+  const LANG_KEY = "openstage_prompter_lang";
+  let stageLang = localStorage.getItem(LANG_KEY) || "zh-Hant";
+  let toSimpConv = null;
+  const origNodeText = new WeakMap();
+
+  function getConverter() {
+    if (!toSimpConv && window.OpenCC && typeof window.OpenCC.Converter === "function") {
+      try { toSimpConv = window.OpenCC.Converter({ from: "tw", to: "cn" }); } catch {}
+    }
+    return toSimpConv;
+  }
+
+  window.applyStageLang = function() {
+    const isSimp = (stageLang === "zh-Hans");
+    const bSetup = document.getElementById("btnStageLangSetup");
+    const bHud = document.getElementById("btnStageLangHud");
+    if (bSetup) bSetup.textContent = isSimp ? "🌐 简体" : "🌐 繁體";
+    if (bHud) bHud.textContent = isSimp ? "简体" : "繁體";
+    const conv = isSimp ? getConverter() : null;
+    if (isSimp && !conv) return;
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const p = node.parentElement;
+      if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE" || p.id === "btnStageLangSetup" || p.id === "btnStageLangHud") continue;
+      const val = node.nodeValue;
+      if (!val || !val.trim()) continue;
+      if (!origNodeText.has(node)) origNodeText.set(node, val);
+      if (isSimp) {
+        const base = origNodeText.get(node);
+        try {
+          const converted = conv(base);
+          if (node.nodeValue !== converted) node.nodeValue = converted;
+        } catch {}
+      } else {
+        const base = origNodeText.get(node);
+        if (base !== undefined && node.nodeValue !== base) node.nodeValue = base;
+      }
+    }
+  };
+
+  window.toggleStageLang = function() {
+    stageLang = stageLang === "zh-Hant" ? "zh-Hans" : "zh-Hant";
+    localStorage.setItem(LANG_KEY, stageLang);
+    window.applyStageLang();
+  };
+
+  if (stageLang === "zh-Hans") {
+    window.addEventListener("load", () => setTimeout(window.applyStageLang, 150));
+  }
+})();
+</script>
 <script>
 (() => {
   let hostPeer = null;
   let observerPeer = null;
+  let observerConn = null;
   let hostRoomCode = null;
   const actorConns = new Set();
   let lastStepPayload = null;
@@ -2185,8 +2247,8 @@ renderSetupUI();
     if (window.Peer && !observerPeer) {
       observerPeer = new Peer();
       observerPeer.on("open", () => {
-        const c = observerPeer.connect("openstage-room-" + hostRoomCode, { reliable: true });
-        c.on("data", (data) => {
+        observerConn = observerPeer.connect("openstage-room-" + hostRoomCode, { reliable: true });
+        observerConn.on("data", (data) => {
           if (data && data.type === "step" && data.payload && data.payload.stepId) {
             const idx = activeSteps.findIndex(s => s.id === data.payload.stepId);
             if (idx >= 0 && idx !== curIdx) {
@@ -2199,6 +2261,69 @@ renderSetupUI();
     }
   }
 
+  function claimHostPeer() {
+    if (!window.Peer || hostPeer) return;
+    hostPeer = new Peer("openstage-room-" + hostRoomCode);
+    hostPeer.on("open", () => updateConnCount());
+    hostPeer.on("error", (err) => {
+      if (err && err.type === "unavailable-id") {
+        try { hostPeer.destroy(); } catch {}
+        hostPeer = null;
+        enterObserverMode();
+      }
+    });
+    hostPeer.on("connection", (conn) => {
+      conn.on("open", () => {
+        actorConns.add(conn);
+        updateConnCount();
+        conn.send({
+          type: "manifest",
+          payload: { title: MANIFEST.title, roles: MANIFEST.roles, timeline: MANIFEST.timeline }
+        });
+        if (lastStepPayload) conn.send({ type: "step", payload: lastStepPayload });
+      });
+      conn.on("data", (data) => {
+        if (data && data.type === "force_takeover") {
+          if (hostPeer) { try { hostPeer.destroy(); } catch {} hostPeer = null; }
+          actorConns.clear();
+          enterObserverMode();
+        }
+      });
+      conn.on("close", () => { actorConns.delete(conn); updateConnCount(); });
+    });
+  }
+
+  window.releasePrompterPeers = function() {
+    if (hostPeer) { try { hostPeer.destroy(); } catch {} hostPeer = null; }
+    if (observerPeer) { try { observerPeer.destroy(); } catch {} observerPeer = null; }
+    observerConn = null;
+    actorConns.clear();
+    hostRoomCode = null;
+    window._isObserverMode = false;
+  };
+
+  window.requestHostTakeover = function() {
+    if (!confirm("確定要接管現場主控權嗎？原主控台（若未關閉）將自動退為觀察者模式並靜音。")) return;
+    if (observerConn && observerConn.open) {
+      try { observerConn.send({ type: "force_takeover" }); } catch {}
+    }
+    setTimeout(() => {
+      if (observerPeer) { try { observerPeer.destroy(); } catch {} observerPeer = null; }
+      observerConn = null;
+      window._isObserverMode = false;
+      window._localMuted = false;
+      window.applyLocalMute();
+      const ob = document.getElementById("observerBanner");
+      if (ob) ob.style.display = "none";
+      const hud = document.getElementById("hudBar");
+      if (hud) hud.style.display = "";
+      const tpCtrls = document.querySelector("#teleprompter .tp-controls");
+      if (tpCtrls) tpCtrls.style.display = "";
+      claimHostPeer();
+      updateConnCount();
+    }, 500);
+  };
+
   window.initLockedHostRoom = function(openModal) {
     if (!hostRoomCode) {
       hostRoomCode = computeLockedRoomCode();
@@ -2206,26 +2331,7 @@ renderSetupUI();
       document.getElementById("prompterRoomCode").textContent = hostRoomCode;
       document.getElementById("prompterRoomUrl").textContent = prompterUrl;
       document.getElementById("prompterQrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(prompterUrl);
-
-      if (window.Peer && !hostPeer) {
-        hostPeer = new Peer("openstage-room-" + hostRoomCode);
-        hostPeer.on("open", () => updateConnCount());
-        hostPeer.on("error", (err) => {
-          if (err && err.type === "unavailable-id") enterObserverMode();
-        });
-        hostPeer.on("connection", (conn) => {
-          conn.on("open", () => {
-            actorConns.add(conn);
-            updateConnCount();
-            conn.send({
-              type: "manifest",
-              payload: { title: MANIFEST.title, roles: MANIFEST.roles, timeline: MANIFEST.timeline }
-            });
-            if (lastStepPayload) conn.send({ type: "step", payload: lastStepPayload });
-          });
-          conn.on("close", () => { actorConns.delete(conn); updateConnCount(); });
-        });
-      }
+      claimHostPeer();
     }
     if (openModal) document.getElementById("prompterRoomModal").style.display = "flex";
   };
