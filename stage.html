@@ -790,7 +790,7 @@
         <button class="chip-btn" id="btnStageLangSetup" onclick="toggleStageLang()">🌐 繁體</button>
         <button class="chip-btn refresh-btn" onclick="forceReloadLatest()">🔄 刷新最新版</button>
         <button class="chip-btn" onclick="resetDefaults()">↺ 恢復預設</button>
-        <span class="ver-badge" id="verBadge">版本 12/24 08:58</span>
+        <span class="ver-badge" id="verBadge">版本 12/24 22:15</span>
       </div>
     </div>
 
@@ -874,6 +874,10 @@
           <input type="checkbox" id="chkLiveSub" onchange="setLiveSubtitles(this.checked)">
           📺 正式演出顯示大屏幕電影字幕（翻頁筆逐句推進，演出中按 S 隨時開關）
         </label>
+        <label class="opt-label" id="bgmEnableWrap">
+          <input type="checkbox" id="chkBgmEnabled" checked onchange="setBgmEnabled(this.checked)">
+          🎵 播放音樂伴奏（關閉＝現場樂器伴奏，不播預錄伴奏音軌，演出中按 G 隨時切換）
+        </label>
         <label class="opt-label">
           起始位置：
           <select class="clean-select" id="selStartAct"></select>
@@ -930,6 +934,7 @@
     <div id="hudMoreMenu" onclick="event.stopPropagation(); keepControlsAwake()">
       <button type="button" class="hud-menu-item" id="btnPipMode" onclick="event.stopPropagation(); keepControlsAwake(); cycleDisplayMode()" title="切換畫面模式 (P)" style="display:none;">🖼️ 畫面：僅投影片</button>
       <button type="button" class="hud-menu-item" id="btnAutoSlide" onclick="event.stopPropagation(); keepControlsAwake(); toggleAutoSlide()" title="切換幕間自動過渡 (A)">⏭ 幕間自動：關</button>
+      <button type="button" class="hud-menu-item" id="btnBgmToggle" onclick="event.stopPropagation(); keepControlsAwake(); toggleBgmEnabled()" title="開關音樂伴奏 (G)">🎵 音樂伴奏：開</button>
       <button type="button" class="hud-menu-item" id="btnLiveSub" onclick="event.stopPropagation(); keepControlsAwake(); toggleLiveSubtitles()" title="開關正式演出大屏幕字幕 (S)" style="display:none;">📺 大屏幕字幕：關</button>
       <button type="button" class="hud-menu-item" id="btnStageLangHud" onclick="event.stopPropagation(); keepControlsAwake(); toggleStageLang()" title="切換繁體／簡體中文">🌐 繁體中文</button>
       <button type="button" class="hud-menu-item" id="btnPrompterRoom" onclick="event.stopPropagation(); closeHudMoreMenu(); openPrompterRoomModal()" title="開啟演員手機即時提詞房間">📡 演員手機同步房</button>
@@ -996,6 +1001,7 @@
     </div>
     <div class="pv-top-actions">
       <button type="button" class="pv-btn" id="pvBtnMute" onclick="dualToggleMute()">🔊 大屏聲音：開</button>
+      <button type="button" class="pv-btn on" id="pvBtnBgm" onclick="dualToggleBgm()">🎵 伴奏：開 (G)</button>
       <button type="button" class="pv-btn" id="pvBtnSub" onclick="dualToggleLiveSub()">📺 大屏字幕：關</button>
       <button type="button" class="pv-btn" id="pvBtnAuto" onclick="dualToggleAutoSlide()">⏭ 幕間自動：關</button>
       <button type="button" class="pv-btn" id="pvBtnBlack" onclick="dualToggleBlackout()">⬛ 黑屏 (B)</button>
@@ -1055,7 +1061,7 @@
  * INJECTED PLAY MANIFEST
  * ===================================================================== */
 const MANIFEST = {"title": "新雅團契・舞台劇（空白模板試用版）", "subtitle": "請在 Google Doc 填寫劇本並批註 #更新，即可自動替換為正式劇目", "event_badge": "新雅團契・劇本籌備中", "language": "zh-Hant", "theme": {"primary": "#1e3a8a", "accent": "#f59e0b", "bg_deep": "#0f172a"}, "downloads": [{"icon": "📝", "title": "開啟主劇本 Google Doc（同工編輯入口）", "sub": "填寫劇名、角色與台詞後留批註 #更新 即可同步", "href": "https://docs.google.com/document/d/1gL48zwcRMpiwnn4CgjZJkuJ8AtxOSYbZg58dGiPR3xU/edit"}], "roles": [{"id": "narrator", "name": "旁白（畫外音）", "category": "vo", "icon": "🎙", "tagline": "控台／後台播放，交代開場背景（不佔舞台話筒）", "color": "#7c3aed", "voice": {"edge": "zh-TW-YunJheNeural", "rate": "-2%", "pitch": "-2Hz", "say_fallback": "Tingting", "fx": "none"}}, {"id": "role_a", "name": "角色 A（待定）", "category": "stage", "tagline": "①金麥・請於 Google Doc 替換為真實角色名", "color": "#d97706", "voice": {"edge": "zh-CN-YunxiNeural", "rate": "+0%", "pitch": "+0Hz", "say_fallback": "Tingting", "fx": "none"}, "avatar": "assets/avatar_role_a.png"}, {"id": "role_b", "name": "角色 B（待定）", "category": "stage", "tagline": "②紅麥・請於 Google Doc 替換為真實角色名", "color": "#dc2626", "voice": {"edge": "zh-CN-XiaoxiaoNeural", "rate": "+0%", "pitch": "+0Hz", "say_fallback": "Tingting", "fx": "none"}, "avatar": "assets/avatar_role_b.png"}, {"id": "role_c", "name": "角色 C（待定）", "category": "stage", "tagline": "③藍麥・請於 Google Doc 替換為真實角色名", "color": "#2563eb", "voice": {"edge": "zh-CN-YunyangNeural", "rate": "+0%", "pitch": "+0Hz", "say_fallback": "Tingting", "fx": "none"}, "avatar": "assets/avatar_role_c.png"}, {"id": "crowd", "name": "全體演員（齊聲謝幕）", "category": "chorus", "icon": "👥", "tagline": "謝幕祝福語與群眾呼應", "color": "#16a34a", "voice": {"edge": "zh-CN-YunxiNeural", "rate": "+2%", "pitch": "+0Hz", "say_fallback": "Tingting", "fx": "none"}}], "scenes": {"cover": {"layout": "cover", "badge": "新雅團契・舞台排練系統已就緒", "title": "《劇名填寫處》", "subtitle": "Google Docs 一鍵同步 × AI 配音 × 2D 走位 × 手機大字腳本"}, "cast": {"layout": "cast", "act_pill": "演 員 陣 容", "title": "登場人物與話筒分配（模板占位）", "time_pill": "待劇本定稿"}, "scene1": {"layout": "backdrop", "act_pill": "第 一 場", "title": "第一場：《請填寫第一場標題》", "time_pill": "地點／時間待填", "pill_color": "#1e3a8a", "footer_bar": "此為空白模板試用版，劇本定稿後將自動更新為正式場次與背景圖"}, "scene2": {"layout": "backdrop", "act_pill": "第 二 場", "title": "第二場：《請填寫第二場標題》", "time_pill": "地點／時間待填", "pill_color": "#7c3aed"}, "quote_card": {"layout": "card", "badge": "投影金句卡／經文卡（選填）", "cards": [{"body": "「在此填寫要投放在大螢幕上的經文或核心金句」", "ref": "—— 經文出處／作者", "style": "gold"}], "takeaway": "演出主旨金句"}, "finale": {"layout": "finale", "badge": "經典謝幕", "title": "感謝各位欣賞！", "box_lines": ["新雅團契舞台排練系統已就緒", "請至主 Google Doc 填寫正式劇本"]}}, "timeline": [{"id": "S01", "act": "cover", "act_label": "開場片頭", "kind": "slide", "scene": "cover", "role": "sfx", "dir": "開演前停留畫面", "text": "《劇名填寫處》"}, {"id": "S02", "act": "cast", "act_label": "登場人物", "kind": "slide", "scene": "cast", "role": "sfx", "dir": "角色與話筒分配總覽", "text": "登場人物與話筒分配"}, {"id": "S03", "act": "scene1", "act_label": "第一場", "kind": "slide", "scene": "scene1", "role": "sfx", "dir": "第一場開場", "text": "第一場：《請填寫第一場標題》"}, {"id": "V01", "act": "scene1", "act_label": "第一場", "kind": "vo", "scene": "scene1", "role": "narrator", "dir": "畫外音（選填）", "text": "（在此填寫開場前情提要……）"}, {"id": "L01", "act": "scene1", "act_label": "第一場", "kind": "line", "scene": "scene1", "role": "role_a", "dir": "動作或神情提示", "text": "（在此填寫角色 A 第一句台詞……）"}, {"id": "L02", "act": "scene1", "act_label": "第一場", "kind": "line", "scene": "scene1", "role": "role_b", "dir": "動作或神情提示", "text": "（在此填寫角色 B 回應台詞……）"}, {"id": "S04", "act": "scene2", "act_label": "第二場", "kind": "slide", "scene": "scene2", "role": "sfx", "dir": "第二場開場", "text": "第二場：《請填寫第二場標題》"}, {"id": "S05", "act": "scene2", "act_label": "第二場", "kind": "slide", "scene": "quote_card", "role": "sfx", "dir": "投影經文／金句卡", "text": "（投影經文或核心金句）"}, {"id": "L03", "act": "scene2", "act_label": "第二場", "kind": "line", "scene": "scene2", "role": "role_c", "dir": "動作或神情提示", "text": "（在此填寫角色 C 台詞……）"}, {"id": "S06", "act": "finale", "act_label": "全體謝幕", "kind": "slide", "scene": "finale", "role": "sfx", "dir": "全體謝幕", "text": "全體謝幕"}, {"id": "L04", "act": "finale", "act_label": "全體謝幕", "kind": "chorus", "scene": "finale", "role": "crowd", "dir": "全體演員齊聲謝幕", "text": "（在此填寫謝幕祝福語！感謝各位欣賞！）"}]};
-const ASSET_VER = "1224-085847";
+const ASSET_VER = "1224-221517";
 
 function bustUrl(u) {
   if (!u || typeof u !== "string") return u;
@@ -1099,6 +1105,7 @@ let state = {
   autoNext: true,
   autoSlide: false,
   liveSubtitles: false,
+  bgmEnabled: true,
   rate: 1.0,
   consoleHidden: false,
   displayMode: "pptx_only",
@@ -1160,6 +1167,7 @@ function loadSettings() {
       if (typeof saved.autoNext === "boolean") state.autoNext = saved.autoNext;
       if (typeof saved.autoSlide === "boolean") state.autoSlide = saved.autoSlide;
       if (typeof saved.liveSubtitles === "boolean") state.liveSubtitles = saved.liveSubtitles;
+      if (typeof saved.bgmEnabled === "boolean") state.bgmEnabled = saved.bgmEnabled;
       if (saved.rate) state.rate = saved.rate;
       if (typeof saved.consoleHidden === "boolean") state.consoleHidden = saved.consoleHidden;
       if (saved.displayMode && DISPLAY_MODES.includes(saved.displayMode)) state.displayMode = saved.displayMode;
@@ -1175,6 +1183,8 @@ function saveSettings() {
   if (cas) state.autoSlide = cas.checked;
   const cls = document.getElementById("chkLiveSub");
   if (cls) state.liveSubtitles = cls.checked;
+  const cbgm = document.getElementById("chkBgmEnabled");
+  if (cbgm) state.bgmEnabled = cbgm.checked;
   state.rate = parseFloat(document.getElementById("selRate").value) || 1.0;
   const ch = document.getElementById("chkHideConsole");
   if (ch) state.consoleHidden = ch.checked;
@@ -1237,6 +1247,35 @@ function setAutoSlide(v) {
 }
 
 function toggleAutoSlide() { setAutoSlide(!state.autoSlide); }
+
+function updateBgmUI() {
+  const cb = document.getElementById("chkBgmEnabled");
+  if (cb) cb.checked = !!state.bgmEnabled;
+  const btn = document.getElementById("btnBgmToggle");
+  if (btn) {
+    btn.textContent = state.bgmEnabled ? "🎵 音樂伴奏：開（預錄）" : "🎹 音樂伴奏：關（現場樂器）";
+    btn.style.borderColor = state.bgmEnabled ? "rgba(240, 199, 110, 0.8)" : "rgba(56, 189, 248, 0.7)";
+  }
+}
+
+function setBgmEnabled(v) {
+  state.bgmEnabled = !!v;
+  updateBgmUI();
+  saveSettings();
+  if (document.getElementById("stageView").style.display === "block") {
+    const step = activeSteps[curIdx];
+    if (!state.bgmEnabled) {
+      stopBgm();
+    } else if (step && step.kind === "bgm" && step.audio && !step.video) {
+      bgmAudio.src = bustUrl(step.audio);
+      bgmAudio.muted = !!window._localMuted;
+      bgmAudio.volume = window._localMuted ? 0 : 0.45;
+      bgmAudio.play().catch(() => { if (!window._localMuted) showUnmuteOverlay("🔊 點此開啟音樂伴奏"); });
+    }
+  }
+}
+
+function toggleBgmEnabled() { setBgmEnabled(!state.bgmEnabled); }
 
 function updateLiveSubUI() {
   const cls = document.getElementById("chkLiveSub");
@@ -1572,6 +1611,7 @@ function renderSetupUI() {
   document.getElementById("chkAutoNext").checked = state.autoNext;
   updateAutoSlideUI();
   updateLiveSubUI();
+  updateBgmUI();
   document.getElementById("selRate").value = String(state.rate);
   const ch = document.getElementById("chkHideConsole");
   if (ch) ch.checked = !!state.consoleHidden;
@@ -1975,6 +2015,7 @@ function startShow(wantFullscreen) {
   applyDisplayModeClass();
   updateAutoSlideUI();
   updateLiveSubUI();
+  updateBgmUI();
   if (HAS_CARTOON) initCartoonVideoIfNeeded();
   document.getElementById("setupView").style.display = "none";
   document.getElementById("stageView").style.display = "block";
@@ -2023,7 +2064,7 @@ function renderStep(idx) {
   const sceneObj = MANIFEST.scenes[step.scene] || {};
   if (sceneObj.layout !== "finale") {
     stopBgm();
-  } else if (step.kind !== "bgm") {
+  } else if (step.kind !== "bgm" && state.bgmEnabled) {
     const finaleBgmStep = MANIFEST.timeline.find(s => s.scene === step.scene && s.kind === "bgm" && s.audio);
     if (finaleBgmStep) {
       const targetSrc = bustUrl(finaleBgmStep.audio);
@@ -2031,7 +2072,7 @@ function renderStep(idx) {
         bgmAudio.src = targetSrc;
       }
       bgmAudio.loop = true;
-      bgmAudio.volume = 0.20;
+      bgmAudio.volume = window._localMuted ? 0 : 0.20;
       if (bgmAudio.paused) bgmAudio.play().catch(() => {});
     }
   }
@@ -2077,12 +2118,16 @@ function renderStep(idx) {
   }
   hideUnmuteOverlay();
   if (step.kind === "bgm" && step.audio) {
-    bgmAudio.src = bustUrl(step.audio);
-    bgmAudio.muted = !!window._localMuted;
-    bgmAudio.volume = window._localMuted ? 0 : 0.45;
-    bgmAudio.loop = (sceneObj.layout === "finale");
-    bgmAudio.onended = null;
-    bgmAudio.play().catch(() => { if (!window._localMuted) showUnmuteOverlay("🔊 點此開啟背景音樂"); });
+    if (state.bgmEnabled) {
+      bgmAudio.src = bustUrl(step.audio);
+      bgmAudio.muted = !!window._localMuted;
+      bgmAudio.volume = window._localMuted ? 0 : 0.45;
+      bgmAudio.loop = (sceneObj.layout === "finale");
+      bgmAudio.onended = null;
+      bgmAudio.play().catch(() => { if (!window._localMuted) showUnmuteOverlay("🔊 點此開啟音樂伴奏"); });
+    } else {
+      stopBgm();
+    }
     syncCartoonVideo(step, true);
     if (sceneObj.layout === "finale" && (state.autoSlide || (state.mode === "rehearsal" && state.autoNext)) && curIdx < activeSteps.length - 1) {
       autoAdvanceTimer = setTimeout(() => nextStep(), 2200);
@@ -2090,7 +2135,7 @@ function renderStep(idx) {
       const ts = (HAS_CARTOON && state.displayMode !== "pptx_only" && CARTOON_CFG.timestamps) ? CARTOON_CFG.timestamps[step.id] : null;
       if (ts && ts.dur) {
         autoAdvanceTimer = setTimeout(() => nextStep(), Math.max(1500, Math.round(ts.dur * 1000)));
-      } else {
+      } else if (state.bgmEnabled) {
         bgmAudio.onended = () => nextStep();
       }
     }
@@ -2514,6 +2559,7 @@ document.addEventListener("keydown", (e) => {
   if (IS_PROJECTOR_WINDOW) {
     if (e.key === "f" || e.key === "F") { e.preventDefault(); enterProjectorFullscreen(); }
     else if (e.key === "b" || e.key === "B") { e.preventDefault(); setBlackout(!isBlackout); }
+    else if (e.key === "g" || e.key === "G") { e.preventDefault(); toggleBgmEnabled(); }
     else if (e.key === "m" || e.key === "M") { e.preventDefault(); if (window.toggleLocalMute) window.toggleLocalMute(); }
     return;
   }
@@ -2528,6 +2574,8 @@ document.addEventListener("keydown", (e) => {
       e.preventDefault(); dualToggleBlackout();
     } else if (e.key === "s" || e.key === "S") {
       e.preventDefault(); dualToggleLiveSub();
+    } else if (e.key === "g" || e.key === "G") {
+      e.preventDefault(); dualToggleBgm();
     } else if (e.key === "a" || e.key === "A") {
       e.preventDefault(); dualToggleAutoSlide();
     } else if (e.key === "m" || e.key === "M") {
@@ -2563,6 +2611,8 @@ document.addEventListener("keydown", (e) => {
     if (state.mode === "live") { e.preventDefault(); toggleLiveSubtitles(); }
   } else if (e.key === "b" || e.key === "B") {
     e.preventDefault(); setBlackout(!isBlackout);
+  } else if (e.key === "g" || e.key === "G") {
+    e.preventDefault(); toggleBgmEnabled();
   } else if (e.key === "f" || e.key === "F") {
     e.preventDefault(); toggleFullscreen();
   } else if (e.key === "m" || e.key === "M") {
@@ -2720,6 +2770,7 @@ function buildDualSyncPayload() {
     aiEnabled: state.aiEnabled,
     selectedVoiceSet: state.selectedVoiceSet,
     liveSubtitles: !!state.liveSubtitles,
+    bgmEnabled: !!state.bgmEnabled,
     autoSlide: !!state.autoSlide,
     rate: state.rate || 1.0,
     displayMode: state.displayMode || "pptx_only",
@@ -2740,6 +2791,11 @@ function updateDualStatusUI() {
     const m = !!window._localMuted;
     bm.classList.toggle("danger-on", m);
     bm.textContent = m ? "🔇 大屏已靜音 (M)" : "🔊 大屏聲音：開 (M)";
+  }
+  const bg = document.getElementById("pvBtnBgm");
+  if (bg) {
+    bg.classList.toggle("on", !!state.bgmEnabled);
+    bg.textContent = state.bgmEnabled ? "🎵 伴奏：開 (G)" : "🎹 伴奏：關／現場 (G)";
   }
   const bs = document.getElementById("pvBtnSub");
   if (bs) {
@@ -2771,7 +2827,7 @@ function renderPresenterConsole() {
   const ab = document.getElementById("pvAudioBadge");
   if (ab) {
     if (step.video) ab.textContent = "🎬 大屏全屏影片播放";
-    else if (step.kind === "bgm") ab.textContent = "🎵 大屏播放音樂";
+    else if (step.kind === "bgm") ab.textContent = state.bgmEnabled ? "🎵 大屏播放音樂伴奏" : "🎹 現場樂器伴奏（預錄伴奏已關）";
     else if (shouldPlayVoiceForStep(step)) ab.textContent = "🔊 大屏自動播音";
     else if (step.kind === "line" || step.kind === "vo") ab.textContent = "🎤 現場真人演出";
     else ab.textContent = "🖼️ 靜態切幕頁";
@@ -2960,6 +3016,13 @@ function dualToggleMute() {
   updateDualStatusUI();
   sendDualMsg("set_mute", { muted: !!window._localMuted });
 }
+function dualToggleBgm() {
+  state.bgmEnabled = !state.bgmEnabled;
+  saveSettings();
+  updateBgmUI();
+  renderPresenterConsole();
+  sendDualMsg("set_bgm_enabled", { bgmEnabled: !!state.bgmEnabled });
+}
 function dualToggleLiveSub() {
   state.liveSubtitles = !state.liveSubtitles;
   saveSettings();
@@ -3001,6 +3064,7 @@ function handleIncomingDualMsg(msg) {
       if (p.aiEnabled) state.aiEnabled = Object.assign({}, state.aiEnabled, p.aiEnabled);
       if (p.selectedVoiceSet) state.selectedVoiceSet = Object.assign({}, state.selectedVoiceSet, p.selectedVoiceSet);
       if (typeof p.liveSubtitles === "boolean") state.liveSubtitles = p.liveSubtitles;
+      if (typeof p.bgmEnabled === "boolean") { state.bgmEnabled = p.bgmEnabled; updateBgmUI(); }
       if (typeof p.autoSlide === "boolean") state.autoSlide = p.autoSlide;
       if (p.rate) state.rate = p.rate;
       if (p.displayMode) { state.displayMode = p.displayMode; applyDisplayModeClass(); }
@@ -3013,6 +3077,8 @@ function handleIncomingDualMsg(msg) {
     } else if (msg.type === "set_live_sub") {
       state.liveSubtitles = !!p.liveSubtitles;
       renderLiveSubtitle(activeSteps[curIdx]);
+    } else if (msg.type === "set_bgm_enabled") {
+      setBgmEnabled(!!p.bgmEnabled);
     } else if (msg.type === "toggle_blackout") {
       setBlackout(!!p.blackout);
     } else if (msg.type === "set_mute") {
