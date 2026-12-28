@@ -1284,11 +1284,26 @@
       "kind": "line",
       "scene": "act5",
       "role": "zhangwei",
-      "dir": "区长的手机响了",
-      "text": "那不叫和睦，那叫没人跟你吵。接吧区长，上级指示来啦……",
+      "dir": "拆穿区长",
+      "text": "那不叫和睦，那叫没人跟你吵。",
       "audio": "audio/lines/L68.mp3",
       "audio_sets": {
         "ai": "audio/lines/L68.mp3"
+      }
+    },
+    {
+      "id": "L68b",
+      "act": "act5",
+      "act_label": "高潮：区长的电话",
+      "kind": "line",
+      "scene": "act5",
+      "role": "zhangwei",
+      "dir": "区长的手机突然响起，张伟笑指手机",
+      "sfxBefore": "audio/sfx_phone_ring.mp3",
+      "text": "接吧区长，上级指示来啦……",
+      "audio": "audio/lines/L68b.mp3",
+      "audio_sets": {
+        "ai": "audio/lines/L68b.mp3"
       }
     },
     {
