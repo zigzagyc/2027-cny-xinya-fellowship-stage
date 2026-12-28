@@ -303,7 +303,7 @@
       "scene": "act1",
       "role": "quzhang",
       "dir": "合上圣经",
-      "text": "好，感谢某某弟兄今天带领我们查经，使徒行传十八章。下面我们进入分享环节。",
+      "text": "好，感谢欣江弟兄今天带领我们查经，使徒行传十八章。下面我们进入分享环节。",
       "audio": "audio/lines/L01.mp3",
       "audio_sets": {
         "ai": "audio/lines/L01.mp3"
@@ -1341,25 +1341,11 @@
       "kind": "vo",
       "scene": "act5",
       "role": "fenglan",
-      "dir": "电话免提",
-      "text": "带查经好，我就问几件事。第一，明天是不是收垃圾的日子？垃圾桶推出去没有？",
+      "dir": "电话免提；区长擦汗，众人笑",
+      "text": "带查经好，我就问几件事。第一，周二早上，卖老弟要早起到学校参加乐队排练。上周已经忘了一次，不能再忘了，要被开除了的。",
       "audio": "audio/lines/V02.mp3",
       "audio_sets": {
         "ai": "audio/lines/V02.mp3"
-      }
-    },
-    {
-      "id": "V03",
-      "act": "act5",
-      "act_label": "高潮：区长的电话",
-      "kind": "vo",
-      "scene": "act5",
-      "role": "fenglan",
-      "dir": "众人笑",
-      "text": "上次你忘了一个礼拜，隔壁都给我发微信了。我在国内，都闻到味儿了！",
-      "audio": "audio/lines/V03.mp3",
-      "audio_sets": {
-        "ai": "audio/lines/V03.mp3"
       }
     },
     {
@@ -1440,7 +1426,7 @@
       "scene": "act5",
       "role": "quzhang",
       "dir": "停顿，慢慢合上圣经，对手机诚恳",
-      "text": "老婆，我错了。垃圾我今晚就推出去，点心，剩下半盒，但我想卫国和冬燕也不会怪我们的。",
+      "text": "老婆，我错了。周二绝对不会忘的，点心，剩下半盒，但我想卫国和冬燕也不会怪我们的。",
       "audio": "audio/lines/L72.mp3",
       "audio_sets": {
         "ai": "audio/lines/L72.mp3"
@@ -1482,7 +1468,7 @@
       "scene": "act5",
       "role": "quzhang",
       "dir": "挂断电话，拿起掸子对着自己头顶撒一把鸡毛，对观众",
-      "text": "各位，这就是区长家的鸡毛——跨国的。",
+      "text": "各位，这就是我家的鸡毛——跨国的。",
       "audio": "audio/lines/L74.mp3",
       "audio_sets": {
         "ai": "audio/lines/L74.mp3"
