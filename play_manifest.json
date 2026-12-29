@@ -304,6 +304,7 @@
       "role": "quzhang",
       "dir": "合上圣经",
       "text": "好，感谢欣江弟兄今天带领我们查经，使徒行传十八章。下面我们进入分享环节。",
+      "tts_text": "好，感谢欣江弟兄今天带领我们查经，使徒行撰十八章。下面我们进入分享环节。",
       "audio": "audio/lines/L01.mp3",
       "audio_sets": {
         "ai": "audio/lines/L01.mp3"
