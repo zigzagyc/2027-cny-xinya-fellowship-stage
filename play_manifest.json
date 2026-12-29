@@ -830,7 +830,7 @@
       "scene": "act3",
       "role": "hongyun",
       "dir": "大家笑后",
-      "text": "然后他就说，老婆还能将就一下，哼，谁将就谁呢。",
+      "text": "然后他就说：“老婆还能将就一下”，哼！",
       "audio": "audio/lines/L37.mp3",
       "audio_sets": {
         "ai": "audio/lines/L37.mp3"
@@ -844,7 +844,7 @@
       "scene": "act3",
       "role": "zhangwei",
       "dir": "",
-      "text": "我错了，都不将就！",
+      "text": "我错了，老婆最好，一点不将就。",
       "audio": "audio/lines/L38.mp3",
       "audio_sets": {
         "ai": "audio/lines/L38.mp3"
@@ -1604,7 +1604,7 @@
       "scene": "act6",
       "role": "zhangwei",
       "dir": "",
-      "text": "不能将就。",
+      "text": "尽量不吵架。",
       "audio": "audio/lines/L83.mp3",
       "audio_sets": {
         "ai": "audio/lines/L83.mp3"

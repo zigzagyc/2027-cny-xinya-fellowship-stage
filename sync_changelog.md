@@ -2,3 +2,4 @@
 
 - **2026-12-28T12:49:05Z** (manual): Synced Hongyun Zhang's 4 dialogue edits from Google Doc
 - **2026-12-29T05:03:07Z** (scheduled_change): Incremental sync from Google Doc: updated Act 2 lines L05, L07, L09, L15 and stage dirs L06, L12; rebuilt audio (-60dB), index.html, DOCX, PDF, PPTX
+- **2026-12-29T05:10:39Z** (doc_inline_tag): Incremental sync from Google Doc: updated Act 3 lines L37, L38 and Act 6 line L83; rebuilt audio (-60dB), index.html, DOCX, PDF, PPTX
