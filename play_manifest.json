@@ -368,8 +368,8 @@
       "kind": "line",
       "scene": "act2",
       "role": "lingyao",
-      "dir": "",
-      "text": "周六中文学校的作业，造句。",
+      "dir": "叹气",
+      "text": "中文学校的作业，造句太难了。来，老公，读一下。",
       "audio": "audio/lines/L05.mp3",
       "audio_sets": {
         "ai": "audio/lines/L05.mp3"
@@ -382,7 +382,7 @@
       "kind": "line",
       "scene": "act2",
       "role": "xinjiang",
-      "dir": "举起作业本念，尖着嗓子模仿孩子",
+      "dir": "举起作业本念",
       "text": "我爸爸每天下午都要睡牛觉。",
       "tts_text": "我爸爸每天下午，都要睡牛叫。",
       "audio": "audio/lines/L06.mp3",
@@ -397,8 +397,8 @@
       "kind": "line",
       "scene": "act2",
       "role": "lingyao",
-      "dir": "温柔地轻声的",
-      "text": "午觉！中午的午！不出头！",
+      "dir": "温柔地轻声纠正",
+      "text": "我跟松松说：“松松，是午觉！中午的午！不出头的哦！”",
       "audio": "audio/lines/L07.mp3",
       "audio_sets": {
         "ai": "audio/lines/L07.mp3"
@@ -426,7 +426,7 @@
       "scene": "act2",
       "role": "lingyao",
       "dir": "稍大声，严肃",
-      "text": "是大白兔！大！不加点！",
+      "text": "松！是大白兔！大！不加点！",
       "audio": "audio/lines/L09.mp3",
       "audio_sets": {
         "ai": "audio/lines/L09.mp3"
@@ -467,7 +467,7 @@
       "kind": "line",
       "scene": "act2",
       "role": "xinjiang",
-      "dir": "尖着嗓子模仿孩子",
+      "dir": "举着本子",
       "text": "第三句：我家门口的树上有一只乌。",
       "audio": "audio/lines/L12.mp3",
       "audio_sets": {
@@ -509,8 +509,8 @@
       "kind": "line",
       "scene": "act2",
       "role": "lingyao",
-      "dir": "",
-      "text": "讲了三遍。第四遍我声音就上去了：有点的是鸟，没点的是乌，说了多少遍了！",
+      "dir": "语速加快，无奈",
+      "text": "这次我实在没忍住，声音就上去了：“有点的是鸟，没点的是乌，说了多少遍了！”",
       "audio": "audio/lines/L15.mp3",
       "audio_sets": {
         "ai": "audio/lines/L15.mp3"
