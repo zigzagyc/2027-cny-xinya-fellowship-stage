@@ -399,7 +399,7 @@
       "scene": "act2",
       "role": "lingyao",
       "dir": "温柔地轻声纠正",
-      "text": "我跟松松说：“松松，是午觉！中午的午！不出头的哦！",
+      "text": "我对我宝说：“松松，是午觉！中午的午！不出头的哦！",
       "audio": "audio/lines/L07.mp3",
       "audio_sets": {
         "ai": "audio/lines/L07.mp3"
@@ -412,7 +412,7 @@
       "kind": "line",
       "scene": "act2",
       "role": "xinjiang",
-      "dir": "尖着嗓子模仿孩子",
+      "dir": "举着本子",
       "text": "第二句：我最喜欢吃太白兔奶糖。",
       "audio": "audio/lines/L08.mp3",
       "audio_sets": {
